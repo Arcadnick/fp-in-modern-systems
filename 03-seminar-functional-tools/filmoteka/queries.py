@@ -4,7 +4,7 @@ from typing import NamedTuple
 
 from filmoteka.cinematography import Cartoon, Film, Serial
 from filmoteka.exceptions import IdenticalMoviesException
-from filmoteka.generic import average, group_by, sorted_by
+from filmoteka.generic import average, group_by, max_by, sorted_by
 from filmoteka.rules import split_genres
 
 # Тип произведения, как его вводит пользователь -> класс
@@ -106,11 +106,17 @@ def total_views(films):
     return sum(film.views for film in films)
 
 
+def has_views(film):
+    return film.views > 0
+
+
+def view_count(film):
+    return film.views
+
+
 def most_viewed(films):
-    """Самое просматриваемое произведение или None, если просмотров не было."""
-    if total_views(films) == 0:
-        return None
-    return sorted_by(films, lambda film: film.views, reverse=True)[0]
+    watched = filter(has_views, films)
+    return max_by(watched, view_count)
 
 
 def statistics(films, viewer_count, top):
