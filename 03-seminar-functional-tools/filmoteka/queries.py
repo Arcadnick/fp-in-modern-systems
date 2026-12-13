@@ -1,5 +1,7 @@
 """Запросы к спискам произведений: сортировка, подбор, сравнение и статистика."""
 
+import functools
+import operator
 from typing import NamedTuple
 
 from filmoteka.cinematography import Cartoon, Film, Serial
@@ -103,7 +105,8 @@ def average_rating_by_genre(films):
 
 
 def total_views(films):
-    return sum(film.views for film in films)
+    counts = map(view_count, films)
+    return functools.reduce(operator.add, counts, 0)
 
 
 def has_views(film):
