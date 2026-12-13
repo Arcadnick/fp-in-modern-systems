@@ -1,6 +1,6 @@
 """Граф вызовов фильмотеки: строится по исходному коду, слои берутся из файла конфигурации.
 
-Запуск (из папки 02-seminar-stratified-design):
+Запуск (из папки 03-seminar-functional-tools):
 
     python3 diagrams/callgraph.py filmoteka diagrams/layers_after.py diagrams/callgraph-after
     dot -Tsvg diagrams/callgraph-after.dot -o diagrams/callgraph-after.svg
@@ -232,6 +232,11 @@ class Collector(ast.NodeVisitor):
         else:
             self.visit(func)
         for arg in node.args:
+            if isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name):
+                module, name = self.imports.get(arg.value.id, (None, None))
+                if module == "<stdlib>":
+                    self.add(f"{name}.{arg.attr}")
+                    continue
             self.visit(arg)
         for keyword in node.keywords:
             self.visit(keyword.value)
@@ -592,6 +597,8 @@ def to_dot(nodes, edges, height, band, titles, title, top_layers):
     for name in sorted(nodes):
         info = nodes[name]
         fill, border = COLORS[info["category"]]
+        if name in {"queries.most_viewed", "queries.total_views", "queries.average_rating_by_genre"}:
+            fill, border = "#ffdfad", "#b45309"
         shape = ", shape=ellipse" if info["kind"] == "language" else (
             ", shape=cylinder" if info["kind"] == "data" else "")
         lines.append(f'  "{name}" [label={label(name, info)}, fillcolor="{fill}", color="{border}"{shape}];')

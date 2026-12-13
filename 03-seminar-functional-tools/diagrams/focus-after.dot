@@ -1,0 +1,27 @@
+digraph after {
+ graph [ranksep=.37 nodesep=.18 bgcolor=transparent]
+ node [shape=box style=filled fontname="Helvetica" fontsize=18 margin=".12,.08" color="#b4c6d9" fillcolor="#eff4fa" fontcolor="#172d47"]
+ edge [arrowsize=.7 color="#527090" penwidth=1.4]
+ "commands.statistics" [fillcolor="#fbe1dd"]
+ "commands.statistics" -> "Catalog.statistics" -> "queries.statistics"
+ {rank=same; node [fillcolor="#ffdfad" color="#ce8026" fontname="Helvetica-Bold"]
+ average_rating_by_genre most_viewed total_views}
+ "queries.statistics" -> {average_rating_by_genre most_viewed total_views}
+ {node [fillcolor="#dcf2e1" color="#479266"]
+ group_by max_by "sorted(), map()\ndict.items, dict()" "filter()" "map()\nfunctools.reduce"}
+ average_rating_by_genre -> {group_by "sorted(), map()\ndict.items, dict()"}
+ average_rating_by_genre -> {film_genres genre_average} [style=dashed]
+ film_genres -> {split_genres "film.genre"}
+ split_genres -> "str.split"
+ group_by -> "for, dict.setdefault\nlist.append"
+ genre_average -> {average "list(), map()"}
+ genre_average -> by_rating [style=dashed]
+ by_rating -> "film.rating"
+ average -> "sum(), len()"
+ most_viewed -> {max_by "filter()"}
+ most_viewed -> {has_views view_count} [style=dashed]
+ max_by -> "iter(), next(), for"
+ {has_views view_count} -> "film.views"
+ total_views -> "map()\nfunctools.reduce"
+ total_views -> {view_count "operator.add"} [style=dashed]
+}
