@@ -88,3 +88,18 @@ def same_text(first, second):
 def split_list(text):
     """«a, b , ,c» -> ["a", "b", "c"]."""
     return [part.strip() for part in text.split(",") if part.strip() != ""]
+
+
+def max_by(items, key):
+    """Первый максимум по ключу за один проход. Для пустого входа вернёт None."""
+    iterator = iter(items)
+    try:
+        best = next(iterator)
+    except StopIteration:
+        return None
+    best_key = key(best)
+    for item in iterator:
+        value = key(item)
+        if value > best_key:
+            best, best_key = item, value
+    return best
