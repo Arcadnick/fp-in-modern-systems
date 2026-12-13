@@ -15,6 +15,7 @@
 |---|---|---|---|
 | 1 | [`01-seminar-filmoteka`](01-seminar-filmoteka/) | Действия, вычисления и данные — семинар «Применение базовых техник улучшения кода» | Консольная фильмотека: из ООП-кода выделены вычисления, улучшена структура действий, введён copy-on-write. Есть презентация и текст доклада |
 | 2 | [`02-seminar-stratified-design`](02-seminar-stratified-design/) | Неизменяемость и стратифицированный дизайн — семинар «Применение стратифицированного дизайна» | Та же фильмотека: граф вызовов строится скриптом по коду, семь изменений по четырём шаблонам, сравнение графов до и после. Есть презентация (PDF и HTML) и текст доклада |
+| 3 | [`03-seminar-functional-tools`](03-seminar-functional-tools/) | Применение функциональных инструментов | Три запроса статистики, собственный max_by, тесты, графы, [PDF](03-seminar-functional-tools/presentation/slides.pdf), HTML и текст доклада |
 
 ## Как устроен репозиторий
 
@@ -27,11 +28,18 @@ fp-in-modern-systems/
 │   ├── filmoteka/          ← код
 │   ├── data/               ← тестовые данные
 │   └── presentation/       ← слайды и текст доклада
-└── 02-seminar-stratified-design/   ← работа 2
+├── 02-seminar-stratified-design/   ← работа 2
+│   ├── README.md
+│   ├── filmoteka/          ← код
+│   ├── data/
+│   ├── diagrams/           ← графы вызовов, схемы данных, скрипт и метрики
+│   └── presentation/
+└── 03-seminar-functional-tools/    ← работа 3
     ├── README.md
-    ├── filmoteka/          ← код
+    ├── filmoteka/
     ├── data/
-    ├── diagrams/           ← графы вызовов, схемы данных, скрипт и метрики
+    ├── tests/
+    ├── diagrams/
     └── presentation/
 ```
 
