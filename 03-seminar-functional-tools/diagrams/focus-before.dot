@@ -7,7 +7,7 @@ digraph before {
  {node [fillcolor="#ffdfad" color="#ce8026" fontname="Helvetica-Bold"]
  average_rating_by_genre most_viewed total_views}
  "queries.statistics" -> {average_rating_by_genre most_viewed total_views}
- most_viewed -> total_views [constraint=false]
+ most_viewed -> total_views
  average_rating_by_genre -> {split_genres group_by average "sorted()\nfor, [ ]\nfilm.genre, film.rating"}
  most_viewed -> {sorted_by "[ ]\nfilm.views"}
  total_views -> "sum(), for\nfilm.views"
