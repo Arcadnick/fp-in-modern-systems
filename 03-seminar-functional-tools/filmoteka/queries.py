@@ -98,10 +98,20 @@ def recommendations(films, favorite_genres, watched_titles, count):
 
 # --- Статистика каталога ---
 
+def film_genres(film):
+    return split_genres(film.genre)
+
+
+def genre_average(group):
+    genre, films = group
+    return genre, average(list(map(by_rating, films)))
+
+
 def average_rating_by_genre(films):
-    """{жанр: средний рейтинг}, жанры по алфавиту."""
-    groups = group_by(films, lambda film: split_genres(film.genre))
-    return {genre: average([film.rating for film in groups[genre]]) for genre in sorted(groups)}
+    groups = group_by(films, film_genres)
+    ordered = sorted(groups.items())
+    averages = map(genre_average, ordered)
+    return dict(averages)
 
 
 def total_views(films):
