@@ -6,8 +6,9 @@ import re
 base = Path(__file__).parent
 page = base / "slides.html"
 html = page.read_text(encoding="utf-8")
-for version in ("before", "after"):
-    svg = (base.parent / "diagrams" / f"focus-{version}.svg").read_bytes()
+for version in ("before", "after", "callgraph-before", "callgraph-after"):
+    filename = version if version.startswith("callgraph-") else f"focus-{version}"
+    svg = (base.parent / "diagrams" / f"{filename}.svg").read_bytes()
     url = "data:image/svg+xml;base64," + b64encode(svg).decode()
     pattern = rf'(<img class="graph" data-graph="{version}" src=")[^"]*"'
     html, count = re.subn(pattern, rf'\g<1>{url}"', html)
